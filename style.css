@@ -1,0 +1,231 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --dark: #0f172a;
+    --light: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--dark);
+    margin: 0;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* Typography & Utils */
+.max-w-700 { max-width: 700px; }
+.text-gradient {
+    background: linear-gradient(135deg, #0ea5e9, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.bg-light-gradient { background: linear-gradient(to bottom, #ffffff, #f0fdf4); }
+.bg-dark-gradient { background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81); }
+
+/* Custom Form elements */
+.form-label-custom {
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+}
+.form-control-glass {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.form-control-glass:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--secondary);
+    color: white;
+    box-shadow: 0 0 0 0.25rem rgba(14, 165, 233, 0.25);
+}
+.form-control-glass::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+.placeholder-white::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Navbar */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+.nav-link { font-weight: 500; }
+
+/* Buttons */
+.glow-on-hover {
+    transition: all 0.3s ease;
+}
+.glow-on-hover:hover {
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+.glow-btn {
+    background: linear-gradient(45deg, #4f46e5, #0ea5e9);
+    border: none;
+    transition: all 0.3s ease;
+    color: white !important;
+}
+.glow-btn:hover {
+    background: linear-gradient(45deg, #4338ca, #0284c7);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.4);
+}
+
+/* Checkboxes override */
+.btn-outline-light {
+    border-color: rgba(255,255,255,0.4);
+    font-weight: 500;
+}
+.btn-outline-light:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+}
+.btn-check:checked + .btn-outline-light {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: white;
+    box-shadow: 0 4px 10px rgba(14, 165, 233, 0.4);
+}
+
+/* Glassmorphism Containers */
+.glass-container {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+.glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+.glass-alert {
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    background: #0f172a;
+    position: relative;
+    overflow: hidden;
+}
+.hero-bg-shapes {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(79, 70, 229, 0.45), transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.45), transparent 50%);
+    filter: blur(80px);
+    z-index: 0;
+}
+
+/* Badge Animation */
+.animated-badge {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+
+/* Icons box */
+.icon-box {
+    width: 65px; height: 65px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+}
+.loading-spinner {
+    width: 4rem;
+    height: 4rem;
+    border-width: 0.4rem;
+}
+
+/* Table Style Override */
+.table-responsive {
+    border: 1px solid #e2e8f0;
+}
+#output table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 0;
+}
+#output th {
+    background-color: var(--dark);
+    color: white;
+    font-weight: 600;
+    padding: 16px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    border: none;
+}
+#output td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+#output tbody tr:last-child td { border-bottom: none; }
+#output tbody tr:hover { background-color: #f8fafc; }
+.holiday-row { background-color: #ffe4e6 !important; }
+.holiday-row td { color: #9f1239; font-weight: 600; }
+.holiday-row:hover td { background-color: #fecdd3 !important; }
+.reason-badge {
+    background: #e11d48;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    margin-left: 10px;
+    letter-spacing: 0.5px;
+}
+
+@media print {
+    body:not(.print-friendly-body) * { visibility: hidden; }
+    #resultSection, #resultSection * { visibility: visible; }
+    #resultSection { position: absolute; left: 0; top: 0; width: 100%; background: white !important;}
+    .btn-print, footer, nav, .hero, #features, #planner, .modal-footer, .modal-header { display: none !important; }
+    .print-container { box-shadow: none !important; border: none !important; }
+    .holiday-row { background-color: #f3f3f3 !important; -webkit-print-color-adjust: exact; }
+    #output th, .table th { background-color: #ccc !important; color: black !important; -webkit-print-color-adjust: exact; }
+}
